@@ -41,6 +41,7 @@ import org.kde.kdeconnect.helpers.TrustedDevices
 import org.kde.kdeconnect.plugins.Plugin
 import org.kde.kdeconnect.plugins.Plugin.Companion.getPluginKey
 import org.kde.kdeconnect.plugins.PluginFactory
+import org.kde.kdeconnect.remoteapi.RemoteApiService
 import org.kde.kdeconnect.ui.MainActivity
 import org.kde.kdeconnect_tp.R
 import java.io.IOException
@@ -456,6 +457,8 @@ class Device : PacketReceiver {
             // but other don't know like unpairing when wi-fi is off.
 
             unpair()
+        } else {
+            RemoteApiService.onPacketReceived(deviceId, np)
         }
 
         // The following code when `isPaired == false` is NOT USED.

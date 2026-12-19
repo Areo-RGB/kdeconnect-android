@@ -6,6 +6,7 @@
 package org.kde.kdeconnect
 
 import android.app.ActivityManager
+import android.bluetooth.BluetoothAdapter
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -41,6 +42,13 @@ class KdeConnectBroadcastReceiver : BroadcastReceiver() {
 
             Intent.ACTION_SCREEN_ON -> {
                 BackgroundService.ForceRefreshConnections(context)
+            }
+
+            // The Bluetooth sockets died with the adapter, and can only be opened while it is on
+            BluetoothAdapter.ACTION_STATE_CHANGED -> {
+                if (intent.getIntExtra(BluetoothAdapter.EXTRA_STATE, -1) == BluetoothAdapter.STATE_ON) {
+                    BackgroundService.ForceRefreshConnections(context)
+                }
             }
 
             else -> Log.i("BroadcastReceiver", "Ignoring broadcast event: ${intent.action}")

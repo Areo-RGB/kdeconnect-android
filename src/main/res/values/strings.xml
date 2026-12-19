@@ -183,6 +183,8 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
 
     <string name="mouse_receiver_plugin_description">Receive remote mouse movement</string>
     <string name="mouse_receiver_plugin_name">Mouse receiver</string>
+    <string name="remote_ui_plugin_name">Remote app control</string>
+    <string name="remote_ui_plugin_description">Let the other device read and press buttons in apps on this one</string>
     <string name="mouse_receiver_no_permissions">To receive touch inputs remotely you need to grant Accessibility permissions</string>
 
     <string name="mouse_keyboard_receiver_service_description">Receive remote mouse movement and Keyboard input</string>

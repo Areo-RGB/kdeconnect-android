@@ -32,6 +32,7 @@ import org.kde.kdeconnect.plugins.inputdevicesreceiver.InputDevicesReceiverPlugi
 import org.kde.kdeconnect_tp.R
 import java.util.ArrayDeque
 import java.util.Deque
+import java.util.concurrent.CopyOnWriteArraySet
 import kotlin.math.abs
 import kotlin.math.sign
 
@@ -108,6 +109,9 @@ open class KdeConnectAccessibilityService : AccessibilityService() {
         y = displayMetrics.heightPixels / 2
 
         updateScreenBounds()
+
+        // The devices might have connected before us: load the plugins that need this service
+        KdeConnect.getInstance().reloadAllDevicePlugins()
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
@@ -291,18 +295,24 @@ open class KdeConnectAccessibilityService : AccessibilityService() {
     }
 
     override fun onDestroy() {
+        if (instance === this) instance = null
         cursorView?.let {
             windowManager.removeView(it)
         }
         super.onDestroy()
     }
 
-    override fun onAccessibilityEvent(ignored: AccessibilityEvent?) { }
+    override fun onAccessibilityEvent(event: AccessibilityEvent?) {
+        if (event != null) eventListeners.forEach { it(event) }
+    }
 
     override fun onInterrupt() { }
 
     companion object {
+        @Volatile
         var instance: KdeConnectAccessibilityService? = null
+
+        val eventListeners = CopyOnWriteArraySet<(AccessibilityEvent) -> Unit>()
 
         @RequiresApi(api = Build.VERSION_CODES.N)
         private fun createClick(x: Int, y: Int, duration: Int): GestureDescription {

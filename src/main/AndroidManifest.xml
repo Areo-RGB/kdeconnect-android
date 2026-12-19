@@ -476,6 +476,15 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
                 <action android:name="android.service.controls.ControlsProviderService" />
             </intent-filter>
         </service>
+
+        <!-- Training Hub uses the paired devices through this -->
+        <service
+            android:name="org.kde.kdeconnect.remoteapi.RemoteApiService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="org.kde.kdeconnect.REMOTE_API" />
+            </intent-filter>
+        </service>
     </application>
 
 </manifest>

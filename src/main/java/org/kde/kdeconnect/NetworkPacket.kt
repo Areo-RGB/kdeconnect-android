@@ -34,6 +34,13 @@ class NetworkPacket private constructor(
         payloadTransferInfo = JsonObject(emptyMap())
     )
 
+    constructor(type: String, body: JsonObject) : this(
+        type = type,
+        mBody = LinkedHashMap(body),
+        payload = null,
+        payloadTransferInfo = JsonObject(emptyMap())
+    )
+
     @Volatile
     var isCanceled: Boolean = false
         private set
